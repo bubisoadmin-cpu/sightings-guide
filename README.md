@@ -1,1 +1,3 @@
-# sightings-guide
+# Sightings guide
+
+Offline wildlife sightings guide.
