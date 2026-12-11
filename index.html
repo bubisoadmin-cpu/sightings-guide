@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e6">
+<title>Kruger sightings guide</title>
+<meta name="claude:search" content="An offline phone guide to southern Kruger National Park built from a sightings group: animal markers, date filters, planned drives and habitat zones.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Sightings">
-<title>Kruger sightings guide</title>
-<meta name="claude:search" content="An offline phone guide to southern Kruger National Park built from a sightings group: animal markers, date filters, planned drives and habitat zones.">
 <style>
 :root{--bg:#f5f1e6;--ink:#231f18;--mute:#746e60;--line:#e5dfcf;--panel:#fff;--chip:#efe9d9;--accent:#b5391c;--deep:#1f3a2a;--ok:#2f6b3a;
 --sys:ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
@@ -156,6 +156,22 @@ svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .tk{stroke:#cbbf9d;stroke-width:1px;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
 .bnd{fill:none;stroke:#667a35;stroke-width:2px;stroke-dasharray:9 6;vector-effect:non-scaling-stroke;stroke-opacity:.85}
 .pm.t-water{border-color:#2f7fa3}.pm.t-board{border-color:#c77d12}.pm.t-fuel{border-color:#c0392b}
+
+.bg-h{padding:14px 14px 4px}.bg-h h2{margin:0;font-size:22px}.bg-h p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.bg-bar{margin:10px 14px 6px;height:10px;border-radius:6px;background:#e5dfcf;overflow:hidden}.bg-bar b{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .3s}
+.bg-st{display:flex;justify-content:space-between;margin:0 14px 10px;font-size:13px;font-weight:650;color:var(--deep)}
+.bg-g{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 10px 14px}
+.bg-t{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 0 var(--line),0 2px 8px #0000000d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;overflow:hidden;min-width:0}
+.bg-t i{font-style:normal;font-size:clamp(28px,10vw,44px);line-height:1}.bg-t span{font-size:11px;font-weight:650;margin-top:4px;text-align:center;line-height:1.1;color:var(--ink)}
+.bg-t.hard::after{content:'★';position:absolute;top:4px;right:6px;font-size:11px;color:#c9902a}
+.bg-t.done{background:#000}.bg-t.done img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg-t.done span{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 3px 4px;color:#fff;background:linear-gradient(transparent,#000000b3)}
+.bg-t.done::before{content:'✓';position:absolute;top:5px;left:5px;z-index:2;width:22px;height:22px;border-radius:11px;background:var(--ok);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
+.bg-t.ln{outline:3px solid #e0a82e;outline-offset:-3px}
+.bg-n{margin:0 14px 24px;color:var(--mute);font-size:12.5px}
+.bg-win{margin:0 14px 12px;padding:12px 14px;border-radius:14px;background:#fff3cf;border:1px solid #ecd48a;font-weight:700;text-align:center}
+.bg-v{display:block;width:100%;border-radius:14px;max-height:55vh;object-fit:contain;background:#000}
+.bg-a{display:flex;gap:8px;margin-top:12px}.bg-a button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700}.bg-a .p{background:var(--deep);color:#fff;border:0}
 </style>
 </head>
 <body>
@@ -180,12 +196,14 @@ svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
   <div id="toast"></div>
 </section>
 <section class="view scroll" id="v-routes"></section>
+<section class="view scroll" id="v-bingo"></section>
 <section class="view scroll" id="v-zones"></section>
 <section class="view scroll" id="v-info"></section>
 </div>
 <nav>
   <button data-t="map" aria-current="page" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</button>
   <button data-t="routes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/></svg>Drives</button>
+  <button data-t="bingo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg>Bingo</button>
   <button data-t="zones" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21V9M12 9c-3 0-6-2-6-6 4 0 6 2 6 6zM12 13c3 0 6-2 6-6-4 0-6 2-6 6z"/></svg>Habitat</button>
   <button data-t="info" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Info</button>
 </nav>
@@ -499,7 +517,7 @@ function infoView(){
 // ---------------- wiring
 function setTab(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.t===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  if(t==='map'){sizeMap();dirty=true;drawRouteLine();drawMap()}if(t==='routes')routesView();if(t==='zones')zonesView();if(t==='info')infoView()}
+  if(t==='map'){sizeMap();dirty=true;drawRouteLine();drawMap()}if(t==='routes')routesView();if(t==='zones')zonesView();if(t==='info')infoView();if(t==='bingo')bingoView()}
 document.querySelectorAll('nav button').forEach(x=>x.onclick=()=>setTab(x.dataset.t));
 function legend(){const A=S._A||[],tot=A.reduce((s,a)=>s+a.n,0);
   $('lgd').innerHTML=`${tot.toLocaleString()} sightings<small>few <span class="bar"></span> many</small>`}
@@ -510,6 +528,50 @@ function changed(rail){save();S.selCi=null;dirty=true;S._A=agg();S.routes=[];S.r
 document.querySelectorAll('#win button').forEach(x=>x.onclick=()=>{S.win=x.dataset.w;changed()});
 window.addEventListener('resize',()=>{if(S.tab==='map'){sizeMap();drawMap()}});
 buildMap();sizeMap();resetView();changed();setTimeout(()=>{sizeMap();resetView();drawMap()},80);
+
+/* ---- Daily bingo ---- */
+const BP={easy:[['Impala','🦌'],['Zebra','🦓'],['Giraffe','🦒'],['Elephant','🐘'],['Buffalo','🐃'],['Hippo','🦛'],['Warthog','🐗'],['Baboon','🐒'],['Blue wildebeest','🐂'],['Kudu','🦌'],['Crocodile','🐊'],['Waterbuck','🦌'],['Vervet monkey','🐵']],
+medium:[['Lion','🦁'],['Spotted hyena','🐺'],['Jackal','🦊'],['Ground hornbill','🐦'],['Vulture','🦅'],['Eagle','🦅'],['Monitor lizard','🦎'],['Mongoose','🐾'],['Steenbok','🐐'],['Klipspringer','🐐'],['Sable antelope','🦌'],['Nyala','🦌'],['Bushbuck','🦌'],['Tortoise','🐢'],['White rhino','🦏'],['Owl','🦉'],['Snake','🐍'],['Ostrich','🦃']],
+hard:[['Leopard','🐆'],['Cheetah','🐆'],['Wild dog','🐕'],['Honey badger','🦡'],['Black rhino','🦏'],['Serval','🐈'],['Civet','🐈'],['Genet','🐈'],['Porcupine','🦔'],['Otter','🦦']]};
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function rng(seed){let a=0;for(const c of seed)a=(a*31+c.charCodeAt(0))>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function pickBoard(day){const r=rng('b'+day),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const t=[...sh(BP.easy).slice(0,6).map(x=>[...x,0]),...sh(BP.medium).slice(0,6).map(x=>[...x,1]),...sh(BP.hard).slice(0,4).map(x=>[...x,2])];return sh(t)}
+let BDAY=today(),BOARD=pickBoard(BDAY),BPH={};
+function idb(){return new Promise((ok,no)=>{try{const q=indexedDB.open('sg-bingo',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})}
+async function idbDo(mode,f){const db=await idb();return new Promise((ok,no)=>{const tx=db.transaction('p',mode),st=tx.objectStore('p'),rq=f(st);tx.oncomplete=()=>ok(rq&&rq.result);tx.onerror=()=>no(tx.error)})}
+async function bLoad(){BDAY=today();BOARD=pickBoard(BDAY);BPH={};
+  try{const keys=await idbDo('readonly',s=>s.getAllKeys());
+    for(const k of keys){if(String(k).split('|')[0]!==BDAY)await idbDo('readwrite',s=>s.delete(k))}
+    for(const k of keys){const [d,n]=String(k).split('|');if(d===BDAY){BPH[n]=await idbDo('readonly',s=>s.get(k))}}}catch(e){}}
+function bLines(){const done=BOARD.map(b=>!!BPH[b[0]]),L=[];
+  for(let i=0;i<4;i++){L.push([0,1,2,3].map(j=>i*4+j));L.push([0,1,2,3].map(j=>j*4+i))}
+  L.push([0,5,10,15]);L.push([3,6,9,12]);return L.filter(l=>l.every(i=>done[i]))}
+function bTile(b,i,ln){const p=BPH[b[0]];
+  return `<button type="button" class="bg-t${p?' done':''}${b[2]==2?' hard':''}${ln.has(i)?' ln':''}" data-i="${i}" aria-label="${b[0]}${p?', photographed':''}">${p?`<img alt="" src="${p}">`:`<i>${b[1]}</i>`}<span>${b[0]}</span></button>`}
+async function bingoView(){if(today()!==BDAY||!Object.keys(BPH).length)await bLoad();bRender()}
+function bRender(){const v=$('v-bingo'),n=BOARD.filter(b=>BPH[b[0]]).length,L=bLines(),ln=new Set(L.flat());
+  const dl=new Date().toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long'});
+  v.innerHTML=`<div class="bg-h"><h2>🎯 Animal bingo</h2><p>${dl}. Tap a tile, take a photo, and tick it off.</p></div>
+  <div class="bg-bar"><b style="width:${n*100/16}%"></b></div><div class="bg-st"><span>${n} of 16 spotted</span><span>${L.length?'🏆 '+L.length+' line'+(L.length>1?'s':''):'No lines yet'}</span></div>
+  ${n===16?'<div class="bg-win">🎉 Full house! Every animal on the board.</div>':L.length?'<div class="bg-win">🏆 Bingo! Keep going for a full house.</div>':''}
+  <div class="bg-g">${BOARD.map((b,i)=>bTile(b,i,ln)).join('')}</div>
+  <p class="bg-n">★ marks the rare ones. A new board appears every day and yesterday's photos are cleared then. The photos stay on this phone only. Photos taken here are also kept in your camera roll if your phone saves them there.</p>`;
+  v.querySelectorAll('.bg-t').forEach(t=>t.onclick=()=>bTap(+t.dataset.i))}
+function bTap(i){const b=BOARD[i];if(!BPH[b[0]])return bShoot(i);
+  sheet(b[1]+' '+b[0],`<img class="bg-v" alt="${b[0]}" src="${BPH[b[0]]}"><div class="bg-a"><button type="button" id="bre">Retake</button><button type="button" id="bun">Remove</button></div>`);
+  $('bre').onclick=()=>{closeSheet();bShoot(i)};$('bun').onclick=async()=>{closeSheet();try{await idbDo('readwrite',s=>s.delete(BDAY+'|'+b[0]))}catch(e){}delete BPH[b[0]];bRender()}}
+function bMsg(m){bRender();const p=document.createElement('div');p.className='bg-win';p.textContent=m;const g=$('v-bingo').querySelector('.bg-g');g.parentNode.insertBefore(p,g)}
+function bShoot(i){const f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.style.display='none';document.body.appendChild(f);
+  f.onchange=async()=>{const file=f.files&&f.files[0];f.remove();if(!file)return;
+    try{const url=await bShrink(file);const b=BOARD[i];BPH[b[0]]=url;
+      try{await idbDo('readwrite',s=>s.put(url,BDAY+'|'+b[0]))}catch(e){bMsg('Saved for now, but this phone would not keep it after you close the app')}
+      bRender()}catch(e){bMsg('Could not read that photo, please try again')}};
+  f.click()}
+function bShrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.tab==='bingo')bingoView()});
+bLoad();
 window.__t={D,S,plan,agg,startNode,setTab,changed,flyTo,view,clusterize,frame:drawMap};
 </script>
 <script>if("serviceWorker"in navigator){var hadC=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(hadC&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(function(r){r.update()}).catch(function(){});}</script>
